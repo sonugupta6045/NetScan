@@ -1,0 +1,74 @@
+
+    <html>
+    <body style="font-family:Arial,sans-serif;padding:20px; background:#f8fafc; color:#0f172a; margin: 0; display:flex; justify-content:center; align-items:flex-start;">
+        <div style="background:#fff; padding:30px; border-radius:8px; border:1px solid #e2e8f0; width:800px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <h2 style="color:#dc3545; border-bottom:2px solid #e2e8f0; padding-bottom:10px;">⚠️ Network Security Scan Alert</h2>
+            <p>A network vulnerability scan has completed. Below is the severity breakdown of discovered vulnerabilities:</p>
+            
+            <div style="display:flex; justify-content:space-between; margin:20px 0; text-align:center; gap:10px;">
+                <div style="flex:1; background:#15803d; color:#fff; padding:15px; border-radius:6px;">
+                    <div style="font-size:24px; font-weight:bold;">5</div>
+                    <div style="font-size:11px; text-transform:uppercase;">Low (0.1-3.9)</div>
+                </div>
+                <div style="flex:1; background:#b45309; color:#fff; padding:15px; border-radius:6px;">
+                    <div style="font-size:24px; font-weight:bold;">5</div>
+                    <div style="font-size:11px; text-transform:uppercase;">Medium (4.0-6.9)</div>
+                </div>
+                <div style="flex:1; background:#b91c1c; color:#fff; padding:15px; border-radius:6px;">
+                    <div style="font-size:24px; font-weight:bold;">3</div>
+                    <div style="font-size:11px; text-transform:uppercase;">High (7.0-8.9)</div>
+                </div>
+                <div style="flex:1; background:#7f1d1d; color:#fca5a5; padding:15px; border-radius:6px; border:1px solid #450a0a;">
+                    <div style="font-size:24px; font-weight:bold;">2</div>
+                    <div style="font-size:11px; text-transform:uppercase; color:#f87171;">Critical (9.0-10.0)</div>
+                </div>
+            </div>
+
+            
+        <h3 style="color:#0f172a; margin-top:20px;">Critical & High Vulnerability Details</h3>
+        <table border="1" cellpadding="8" cellspacing="0"
+               style="border-collapse:collapse;width:100%;font-size:13px; text-align:left;">
+            <thead style="background:#343a40;color:#fff;">
+                <tr>
+                    <th>Host IP</th><th>Port</th><th>Service</th>
+                    <th>CVE ID</th><th>CVSS</th><th>Severity</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+        <tr>
+            <td>192.168.1.10</td>
+            <td>445</td>
+            <td>smb</td>
+            <td>CVE-2017-0144</td>
+            <td style="color:#dc3545;font-weight:bold;">9.3</td>
+            <td>CRITICAL</td>
+            <td style="font-size:12px;">SMBv1 is enabled...</td>
+        </tr>
+        <tr>
+            <td>192.168.1.12</td>
+            <td>3389</td>
+            <td>rdp</td>
+            <td>CVE-2019-0708</td>
+            <td style="color:#dc3545;font-weight:bold;">9.8</td>
+            <td>CRITICAL</td>
+            <td style="font-size:12px;">BlueKeep vulnerability...</td>
+        </tr>
+        <tr>
+            <td>192.168.1.15</td>
+            <td>80</td>
+            <td>http</td>
+            <td>CVE-2021-41773</td>
+            <td style="color:#fd7e14;font-weight:bold;">7.5</td>
+            <td>HIGH</td>
+            <td style="font-size:12px;">Path traversal...</td>
+        </tr></tbody>
+        </table>
+        
+
+            <p style="margin-top:20px;color:#64748b;font-size:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
+                This is an automated alert from Home Network Vulnerability Scanner. Log into the dashboard for full details.
+            </p>
+        </div>
+    </body>
+    </html>

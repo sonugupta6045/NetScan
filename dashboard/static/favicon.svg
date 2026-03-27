@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield base -->
+  <path d="M60 10 L105 25 V60 C105 85 60 110 60 110 C60 110 15 85 15 60 V25 Z" fill="url(#grad)"/>
+  <!-- Network nodes -->
+  <circle cx="60" cy="45" r="9" fill="#ffffff"/>
+  <circle cx="35" cy="75" r="7" fill="#ffffff"/>
+  <circle cx="85" cy="75" r="7" fill="#ffffff"/>
+  <path d="M60 45 L35 75 M60 45 L85 75 M35 75 L85 75" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+</svg>

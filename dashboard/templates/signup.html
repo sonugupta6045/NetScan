@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetScan — Sign Up</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="auth-layout">
+        <div class="auth-visual">
+            <div class="radar-container">
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+            </div>
+            <div class="tagline">
+                <h2>Join NetScan.<br>Protect What Matters.</h2>
+                <p>Start scanning your network vulnerabilities in minutes</p>
+            </div>
+        </div>
+
+        <div class="auth-form-panel">
+            <div class="auth-form">
+                <div class="brand">
+                    <div class="logo-icon">🛡️</div>
+                    <h1>NetScan</h1>
+                </div>
+
+                <h3>Create Your Account</h3>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-messages">
+                    {% for cat, msg in messages %}
+                    <div class="flash flash-{{ cat }}">{{ msg }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="username">Full Name</label>
+                        <input type="text" id="username" name="username" class="form-control"
+                            placeholder="Enter Your Name" required autofocus>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control"
+                            placeholder="Min 6 characters" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input type="password" id="confirm_password" name="confirm_password" class="form-control"
+                            placeholder="Re-enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Account →</button>
+                </form>
+
+                <div class="auth-link">
+                    Already have an account? <a href="{{ url_for('login') }}">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

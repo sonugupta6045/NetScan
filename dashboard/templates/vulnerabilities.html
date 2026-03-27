@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}NetScan — Vulnerability Assessment{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Vulnerability Assessment</h2>
+    <a href="{{ url_for('reports') }}" class="btn btn-primary">📄 Export Report →</a>
+</div>
+
+<!-- ═══ Risk Overview ═══ -->
+<div class="stats-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+    <div class="stat-card" style="text-align:center;">
+        <div class="risk-gauge">
+            <svg viewBox="0 0 180 180" style="width:160px;height:160px;">
+                <circle cx="90" cy="90" r="75" fill="none" stroke="var(--surface-container-high)" stroke-width="10"/>
+                <circle cx="90" cy="90" r="75" fill="none"
+                        stroke="{% if risk_score >= 9 %}#ef4444{% elif risk_score >= 7 %}#f97316{% elif risk_score >= 4 %}#f59e0b{% else %}#22c55e{% endif %}"
+                        stroke-width="10"
+                        stroke-dasharray="{{ (risk_score / 10 * 471)|int }} 471"
+                        stroke-linecap="round"
+                        transform="rotate(-90 90 90)"/>
+            </svg>
+            <div class="gauge-value" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">
+                <div class="score" style="font-size:32px;font-weight:800;color:{% if risk_score >= 9 %}#ef4444{% elif risk_score >= 7 %}#f97316{% elif risk_score >= 4 %}#f59e0b{% else %}#22c55e{% endif %};">
+                    {{ risk_score }}
+                </div>
+                <div class="label" style="font-size:10px;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:1px;">
+                    {% if risk_score >= 9 %}CRITICAL{% elif risk_score >= 7 %}HIGH RISK{% elif risk_score >= 4 %}MEDIUM{% else %}LOW{% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="stat-label" style="margin-top:8px;">Overall Risk Score</div>
+    </div>
+    <div class="stat-card danger">
+        <div class="stat-value">{{ total_cves }}</div>
+        <div class="stat-label">Total CVEs</div>
+    </div>
+    <div class="stat-card" style="background:rgba(153,27,27,0.15);">
+        <div class="stat-value" style="background:linear-gradient(135deg,#ef4444,#dc2626);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">{{ critical_count }}</div>
+        <div class="stat-label">Critical CVEs</div>
+    </div>
+</div>
+
+<!-- ═══ CVE Table ═══ -->
+<div class="panel">
+    <div class="panel-title">🔍 CVE Details</div>
+    {% if vulns %}
+    <div style="overflow-x:auto;">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Host IP</th>
+                <th>Port</th>
+                <th>Service</th>
+                <th>CVE ID</th>
+                <th>CVSS</th>
+                <th>Severity</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for v in vulns %}
+            <tr>
+                <td><code class="mono" style="color:var(--primary);">{{ v.host_ip }}</code></td>
+                <td>{{ v.port }}</td>
+                <td>{{ v.service }}</td>
+                <td><code class="mono">{{ v.cve_id }}</code></td>
+                <td style="font-weight:700;color:{% if v.score >= 9 %}#ef4444{% elif v.score >= 7 %}#f97316{% elif v.score >= 4 %}#f59e0b{% else %}#22c55e{% endif %};">
+                    {{ v.score }}
+                </td>
+                <td>
+                    {% if v.severity == 'CRITICAL' %}<span class="badge badge-critical">Critical</span>
+                    {% elif v.severity == 'HIGH' %}<span class="badge badge-high">High</span>
+                    {% elif v.severity == 'MEDIUM' %}<span class="badge badge-medium">Medium</span>
+                    {% elif v.severity == 'LOW' %}<span class="badge badge-low">Low</span>
+                    {% else %}<span class="badge badge-unknown">{{ v.severity }}</span>{% endif %}
+                </td>
+                <td style="font-size:11px;color:var(--on-surface-variant);max-width:300px;">{{ v.description[:150] }}{% if v.description|length > 150 %}...{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p style="color:var(--outline);text-align:center;padding:30px;">No vulnerabilities found. Run a scan to detect CVEs.</p>
+    {% endif %}
+</div>
+{% endblock %}

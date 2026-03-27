@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetScan — Sign In</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-layout">
+        <!-- ═══ LEFT: Visual Panel ═══ -->
+        <div class="auth-visual">
+            <div class="radar-container">
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+                <div class="radar-ring"></div>
+            </div>
+            <div class="tagline">
+                <h2>Secure Your Network.<br>Secure Your Future.</h2>
+                <p>Real-time vulnerability scanning for your home network</p>
+            </div>
+        </div>
+
+        <!-- ═══ RIGHT: Login Form ═══ -->
+        <div class="auth-form-panel">
+            <div class="auth-form">
+                <div class="brand">
+                    <div class="logo-icon">🛡️</div>
+                    <h1>NetScan</h1>
+                </div>
+
+                <h3>Welcome Back</h3>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-messages">
+                    {% for cat, msg in messages %}
+                    <div class="flash flash-{{ cat }}">{{ msg }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control"
+                               placeholder="you@example.com" required autofocus>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control"
+                               placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In →</button>
+                </form>
+
+                <div class="auth-link">
+                    Don't have an account? <a href="{{ url_for('signup') }}">Sign Up</a>
+                </div>
+
+                <div style="text-align:center;margin-top:24px;padding-top:16px;border-top:1px solid rgba(148,163,184,0.06);">
+                    <span style="font-family:'Fira Code',monospace;font-size:11px;color:#64748b;">
+                        🟢 Network Status: Nominal
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

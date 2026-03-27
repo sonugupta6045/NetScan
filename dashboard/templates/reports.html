@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}NetScan — Reports{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Reports</h2>
+    <a href="{{ url_for('scan_page') }}" class="btn btn-primary">▶ Generate New Report →</a>
+</div>
+
+{% if reports %}
+<div class="grid-2">
+    {% for r in reports %}
+    <div class="report-card">
+        <div style="display:flex;justify-content:space-between;align-items:start;">
+            <div>
+                <div style="font-weight:600;font-size:14px;">{{ r.name }}</div>
+                <div style="font-size:11px;color:var(--on-surface-variant);margin-top:4px;">
+                    {{ r.modified }} · {{ r.size }} KB
+                </div>
+            </div>
+            <span class="chip">{{ r.type }}</span>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;">
+            {% if r.type == 'HTML' %}
+            <a href="{{ url_for('serve_report', filename=r.name) }}" target="_blank" class="btn btn-ghost btn-sm">👁️ View</a>
+            {% else %}
+            <a href="{{ url_for('serve_report', filename=r.name) }}" download class="btn btn-primary btn-sm">⬇ Download</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="panel" style="text-align:center;color:var(--outline);padding:40px;">
+    <p>No reports generated yet.</p>
+    <p style="margin-top:8px;font-size:12px;">Run a scan to automatically generate HTML and PDF reports.</p>
+</div>
+{% endif %}
+{% endblock %}

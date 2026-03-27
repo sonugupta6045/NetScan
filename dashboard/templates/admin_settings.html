@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}NetScan — Global Settings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>🛠️ Global System Settings</h2>
+    <p style="color:var(--outline);font-size:13px;margin-top:5px;">These advanced configurations apply to all users and are stored securely on the server.</p>
+</div>
+
+<!-- ═══ Network Configuration ═══ -->
+<div class="panel">
+    <div class="panel-title">🌐 Network Configuration</div>
+    <form method="POST" action="{{ url_for('admin_settings') }}">
+        <input type="hidden" name="action" value="save_network">
+        
+        <div style="display:flex;gap:15px;margin-bottom:15px;">
+            <div class="form-group" style="flex:1;">
+                <label for="network_range">DEFAULT NETWORK RANGE</label>
+                <input type="text" name="network_range" id="network_range" class="form-control mono" 
+                       value="{{ cfg.network_range }}" placeholder="auto or 192.168.1.0/24">
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label for="scan_timeout">SCAN TIMEOUT (SECONDS)</label>
+                <input type="number" name="scan_timeout" id="scan_timeout" class="form-control" 
+                       value="{{ cfg.scan_timeout }}" min="30" max="3600">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">💾 Save Network Defaults</button>
+    </form>
+</div>
+
+<!-- ═══ NVD API Configuration ═══ -->
+<div class="panel">
+    <div class="panel-title">🛡️ NVD API Configuration</div>
+    <form method="POST" action="{{ url_for('admin_settings') }}">
+        <input type="hidden" name="action" value="save_nvd">
+        
+        <div class="form-group">
+            <label for="nvd_api_key">NVD API KEY</label>
+            <input type="password" name="nvd_api_key" id="nvd_api_key" class="form-control mono" 
+                   value="{{ cfg.nvd_api_key }}" placeholder="Enter NVD API Key (if any)">
+        </div>
+        
+        <div style="display:flex;gap:15px;margin-bottom:15px;">
+            <div class="form-group" style="flex:1;">
+                <label for="nvd_rate_limit">RATE LIMIT (REQUESTS/MIN)</label>
+                <input type="number" name="nvd_rate_limit" id="nvd_rate_limit" class="form-control" 
+                       value="{{ cfg.nvd_rate_limit }}" min="1" max="50">
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label for="nvd_cache_duration">CACHE DURATION (SECONDS)</label>
+                <input type="number" name="nvd_cache_duration" id="nvd_cache_duration" class="form-control" 
+                       value="{{ cfg.nvd_cache_duration }}" min="60" max="86400">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">💾 Save API Settings</button>
+    </form>
+</div>
+
+<!-- ═══ Email Notifications ═══ -->
+<div class="panel">
+    <div class="panel-title">✉️ System SMTP Configuration</div>
+    <form method="POST" action="{{ url_for('admin_settings') }}">
+        <input type="hidden" name="action" value="save_smtp">
+        
+        <div style="display:flex;gap:15px;margin-bottom:15px;">
+            <div class="form-group" style="flex:1;">
+                <label for="smtp_host">SMTP HOST</label>
+                <input type="text" name="smtp_host" id="smtp_host" class="form-control mono" 
+                       value="{{ cfg.smtp_host }}" placeholder="smtp.gmail.com">
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label for="smtp_port">SMTP PORT</label>
+                <input type="number" name="smtp_port" id="smtp_port" class="form-control" 
+                       value="{{ cfg.smtp_port }}" placeholder="587">
+            </div>
+        </div>
+
+        <div style="display:flex;gap:15px;margin-bottom:15px;">
+            <div class="form-group" style="flex:1;">
+                <label for="smtp_user">SYSTEM EMAIL (FROM)</label>
+                <input type="email" name="smtp_user" id="smtp_user" class="form-control" 
+                       value="{{ cfg.smtp_user }}" placeholder="bot@netscan.com">
+            </div>
+            <div class="form-group" style="flex:1;">
+                <label for="smtp_pass">APP PASSWORD</label>
+                <input type="password" name="smtp_pass" id="smtp_pass" class="form-control" 
+                       value="{{ cfg.smtp_pass }}" placeholder="••••••••••••">
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:15px;">
+            <label for="alert_email">DEFAULT ALERT RECIPIENT</label>
+            <input type="email" name="alert_email" id="alert_email" class="form-control" 
+                   value="{{ cfg.alert_email }}" placeholder="admin@example.com">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">💾 Save SMTP Settings</button>
+    </form>
+</div>
+{% endblock %}

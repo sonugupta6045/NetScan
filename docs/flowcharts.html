@@ -1,0 +1,55 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Flowcharts</title>
+        <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+        <script>mermaid.initialize({startOnLoad:true, theme: 'dark'});</script>
+        <style>
+            body { background-color: #0f172a; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 50px; margin: 0; }
+            .mermaid { width: 800px; margin-bottom: 50px; background: #1e293b; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+            h2 { font-family: sans-serif; margin-bottom: 20px; }
+        </style>
+    </head>
+    <body>
+        <h2>Scan Flow</h2>
+        <div class="mermaid" id="flow1">
+        
+    graph TD
+        h[host_discovery.py] --> s1[Step 1: Auto-Detect]
+        s1 --> i[ipconfig parsing]
+        h --> s2[Step 2: Try ARP]
+        s2 --> a[Admin Required]
+        h --> s3[Step 3: Try Ping]
+        s3 --> f[50-Thread Parallel Sweep]
+        f --> p[Port Scanning & Vulnerability Check]
+        p --> d[(SQLite Database)]
+    
+        </div>
+        <h2>App Architecture Flow</h2>
+        <div class="mermaid" id="flow2">
+        
+    graph TD
+        eu[End User] --> ui[Flask Web UI]
+        ui --> auth[Authentication]
+        auth --> fl{Flask-Login}
+        fl -- Normal User --> ud[User Dashboard]
+        fl -- Admin User --> ap[Admin Panel]
+        ud --> pi(Per-User Data Isolation)
+        ud --> is[Initiate Scan]
+        ap --> gd(Global Data View)
+        is --> h[host_discovery.py]
+        h --> s1[Step 1: Auto-Detect]
+        s1 --> i[ipconfig parsing]
+        h --> s2[Step 2: Try ARP]
+        s2 --> a[Admin Required]
+        h --> s3[Step 3: Try Ping]
+        s3 --> f[50-Thread Parallel Sweep]
+        f --> p[Port Scanning & Vulnerability Check]
+        p --> d[(SQLite Database)]
+    
+        </div>
+    </body>
+    </html>
+    

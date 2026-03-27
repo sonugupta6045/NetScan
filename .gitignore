@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Database
+db/
+*.sqlite3
+*.db
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+
+# Reports
+reports/
+report/
+
+# IDE files
+.vscode/
+.idea/

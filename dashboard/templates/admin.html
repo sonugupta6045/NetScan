@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}NetScan — Admin Panel{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>🔑 Admin Panel</h2>
+</div>
+
+<!-- ═══ Admin Stats ═══ -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-value">{{ total_users }}</div>
+        <div class="stat-label">Registered Users</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">{{ total_scans }}</div>
+        <div class="stat-label">Total Scans</div>
+    </div>
+    <div class="stat-card danger">
+        <div class="stat-value">{{ total_vulns }}</div>
+        <div class="stat-label">Total Vulnerabilities</div>
+    </div>
+</div>
+
+<!-- ═══ User Management ═══ -->
+<div class="panel">
+    <div class="panel-title">👥 User Management</div>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Scans</th>
+                <th>Hosts Found</th>
+                <th>Joined</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in user_stats %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td style="font-weight:600;">{{ u.username }}</td>
+                <td>{{ u.email }}</td>
+                <td>
+                    {% if u.is_admin %}
+                    <span class="badge" style="background:rgba(56,189,248,0.2);color:var(--primary);">Admin</span>
+                    {% else %}
+                    <span class="badge badge-unknown">User</span>
+                    {% endif %}
+                </td>
+                <td>{{ u.scan_count }}</td>
+                <td>{{ u.total_hosts }}</td>
+                <td style="font-size:11px;">{{ u.created_at[:10] if u.created_at else 'N/A' }}</td>
+                <td>
+                    {% if u.id != current_user.id %}
+                    <div style="display:flex;gap:4px;">
+                        {% if u.is_admin %}
+                        <form method="POST" action="{{ url_for('admin_users') }}" style="display:inline;">
+                            <input type="hidden" name="action" value="demote">
+                            <input type="hidden" name="user_id" value="{{ u.id }}">
+                            <button type="submit" class="btn btn-ghost btn-sm" title="Remove admin">⬇ Demote</button>
+                        </form>
+                        {% else %}
+                        <form method="POST" action="{{ url_for('admin_users') }}" style="display:inline;">
+                            <input type="hidden" name="action" value="promote">
+                            <input type="hidden" name="user_id" value="{{ u.id }}">
+                            <button type="submit" class="btn btn-ghost btn-sm" title="Make admin">⬆ Promote</button>
+                        </form>
+                        {% endif %}
+                        <form method="POST" action="{{ url_for('admin_users') }}" style="display:inline;"
+                              onsubmit="return confirm('Delete user {{ u.username }}? This removes ALL their data.');">
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="user_id" value="{{ u.id }}">
+                            <button type="submit" class="btn btn-danger btn-sm">🗑️</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <span style="color:var(--outline);font-size:11px;">You</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ═══ Recent Scans (All Users) ═══ -->
+<div class="panel">
+    <div class="panel-title">🌐 Recent Scans (All Users)</div>
+    {% if recent_scans %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Timestamp</th>
+                <th>Network</th>
+                <th>Hosts</th>
+                <th>CVEs</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in recent_scans %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td style="font-weight:500;">{{ s.username }}</td>
+                <td style="font-size:11px;">{{ s.timestamp[:19] }}</td>
+                <td><code class="mono" style="color:var(--primary);">{{ s.network }}</code></td>
+                <td>{{ s.hosts_found }}</td>
+                <td>{% if s.vulns > 0 %}<span class="badge badge-high">{{ s.vulns }}</span>{% else %}0{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--outline);text-align:center;padding:20px;">No scans yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}NetScan — Scan #{{ scan.id }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Scan #{{ scan.id }} Details</h2>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">← Back to Dashboard</a>
+</div>
+
+<!-- ═══ Summary Bar ═══ -->
+<div class="panel" style="display:flex;gap:32px;flex-wrap:wrap;">
+    <div>
+        <div style="font-size:10px;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:1px;">Network</div>
+        <div class="mono" style="color:var(--primary);font-size:14px;font-weight:600;">{{ scan.network }}</div>
+    </div>
+    <div>
+        <div style="font-size:10px;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:1px;">Timestamp</div>
+        <div style="font-size:14px;">{{ scan.timestamp[:19] }}</div>
+    </div>
+    <div>
+        <div style="font-size:10px;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:1px;">Hosts Found</div>
+        <div style="font-size:14px;font-weight:700;">{{ scan.hosts_found }}</div>
+    </div>
+    <div>
+        <div style="font-size:10px;color:var(--on-surface-variant);text-transform:uppercase;letter-spacing:1px;">Total CVEs</div>
+        {% set ns = namespace(total_cves=0) %}
+        {% for h in results %}{% for p in h.get('ports', []) %}{% set ns.total_cves = ns.total_cves + p.get('cves', [])|length %}{% endfor %}{% endfor %}
+        <div style="font-size:14px;font-weight:700;color:{% if ns.total_cves > 0 %}var(--error){% else %}var(--tertiary){% endif %};">{{ ns.total_cves }}</div>
+    </div>
+</div>
+
+<!-- ═══ Host Accordion List ═══ -->
+{% if results %}
+{% for host in results %}
+<div class="host-accordion">
+    <div class="host-accordion-header" onclick="toggleAccordion('host-{{ loop.index }}')">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <span class="pulse-dot" style="background:var(--tertiary);"></span>
+            <code class="mono" style="color:var(--primary);font-size:14px;font-weight:600;">{{ host.ip }}</code>
+            <span class="chip">{{ host.hostname | default('Unknown') }}</span>
+            <span class="chip">OS: {{ host.os | default('Unknown') }}</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+            <span class="badge badge-medium">{{ host.get('ports', [])|length }} ports</span>
+            {% set port_cves = [] %}
+            {% for p in host.get('ports', []) %}{% for c in p.get('cves', []) %}{% if port_cves.append(c) %}{% endif %}{% endfor %}{% endfor %}
+            {% if port_cves|length > 0 %}
+            <span class="badge badge-high">{{ port_cves|length }} CVEs</span>
+            {% endif %}
+            <span style="color:var(--outline);">▼</span>
+        </div>
+    </div>
+    <div id="host-{{ loop.index }}" class="host-accordion-body">
+        {% if host.get('ports') %}
+        <table class="data-table" style="margin-top:12px;">
+            <thead>
+                <tr><th>Port</th><th>Service</th><th>Version</th><th>CVE</th><th>CVSS</th><th>Severity</th></tr>
+            </thead>
+            <tbody>
+                {% for p in host.ports %}
+                    {% if p.cves %}
+                        {% for cve in p.cves %}
+                        <tr>
+                            <td><code class="mono">{{ p.port }}</code></td>
+                            <td>{{ p.service | default('—') }}</td>
+                            <td>{{ p.version | default('—') }}</td>
+                            <td><code class="mono">{{ cve.id }}</code></td>
+                            <td style="font-weight:700;color:{% if cve.score|float >= 9 %}#ef4444{% elif cve.score|float >= 7 %}#f97316{% elif cve.score|float >= 4 %}#f59e0b{% else %}#22c55e{% endif %};">{{ cve.score }}</td>
+                            <td>
+                                {% if cve.severity == 'CRITICAL' %}<span class="badge badge-critical">Critical</span>
+                                {% elif cve.severity == 'HIGH' %}<span class="badge badge-high">High</span>
+                                {% elif cve.severity == 'MEDIUM' %}<span class="badge badge-medium">Medium</span>
+                                {% elif cve.severity == 'LOW' %}<span class="badge badge-low">Low</span>
+                                {% else %}<span class="badge badge-unknown">{{ cve.severity }}</span>{% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td><code class="mono">{{ p.port }}</code></td>
+                            <td>{{ p.service | default('—') }}</td>
+                            <td>{{ p.version | default('—') }}</td>
+                            <td colspan="3" style="color:var(--outline);">No CVEs</td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color:var(--outline);padding:12px 0;font-size:13px;">No open ports detected.</p>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="panel" style="text-align:center;color:var(--outline);padding:40px;">
+    No hosts were discovered in this scan.
+</div>
+{% endif %}
+{% endblock %}
